@@ -110,7 +110,7 @@
       '</div>'+
       '<div class="foot-cols">'+cols+'</div>'+
     '</div>'+
-    '<div class="wrap copy"><span>© '+(new Date().getFullYear())+' '+S.name+' ('+S.nameEn+'). '+L(UI.ko.allRights,UI.en.allRights)+'</span>'+
+    '<div class="wrap copy"><span><a class="foot-privacy" href="/service/privacy.html">'+L("개인정보처리방침","Privacy Policy")+'</a>© '+(new Date().getFullYear())+' '+S.name+' ('+S.nameEn+'). '+L(UI.ko.allRights,UI.en.allRights)+'</span>'+
       '<span>사업자등록번호 '+S.bizno+'</span></div></footer>');
     document.body.appendChild(f);
 

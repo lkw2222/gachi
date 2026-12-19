@@ -434,16 +434,10 @@ const termsBody = (titleko) => sec(draft() +
 PAGES["service/terms-service.html"] = { title: "서비스 이용약관", desc: "서비스 이용약관입니다.", descEn: "Terms of Service.", body: termsBody("서비스") };
 PAGES["service/terms-location.html"] = { title: "위치기반서비스 이용약관", desc: "위치기반서비스 이용약관입니다.", descEn: "Location-Based Service Terms.", body: termsBody("위치기반") };
 PAGES["service/privacy.html"] = {
-  title: "개인정보처리방침", desc: "개인정보처리방침입니다.", descEn: "Privacy Policy.",
-  body: sec(draft() +
-    `<div class="prose reveal" style="max-width:860px">
-      <p>주식회사 가치(이하 "회사")는 이용자의 개인정보를 중요시하며, 「개인정보 보호법」 등 관련 법령을 준수합니다. <strong>(실제 방침으로 교체해주세요.)</strong></p>
-      <h3>1. 수집하는 개인정보 항목</h3><ul><li>필수: 이름, 연락처, 이메일</li><li>선택: 회사명, 문의 내용</li></ul>
-      <h3>2. 개인정보의 수집·이용 목적</h3><p>상담 신청 처리, 서비스 안내 및 문의 응대를 위해 이용합니다.</p>
-      <h3>3. 개인정보의 보유·이용 기간</h3><p>수집·이용 목적 달성 후 관련 법령에 따른 기간 동안 보관 후 파기합니다.</p>
-      <h3>4. 개인정보보호책임자</h3><p>책임자: ○○○ / 연락처: <span data-cfg="phone"></span></p>
-      <p style="color:var(--muted);font-size:13.5px">※ 본 내용은 예시이며, 실제 운영에 맞는 방침으로 반드시 교체하시기 바랍니다.</p>
-    </div>`),
+  title: "개인정보처리방침", desc: "주식회사 가치의 개인정보 처리방침입니다.", descEn: "Privacy Policy.",
+  /* 본문은 assets/data/privacy/ 의 버전별 JSON에서 렌더링 (build/privacy-version.js 로 관리) */
+  body: sec(`<div id="privacyApp" class="pv"><p style="color:var(--muted)">불러오는 중...</p></div>`) +
+    `<script src="/assets/js/privacy.js" defer></script>`,
 };
 
 /* ===================== 4. 제품 ===================== */

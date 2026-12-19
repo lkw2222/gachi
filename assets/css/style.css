@@ -368,6 +368,47 @@ form.card .btn-gold{width:100%;justify-content:center;margin-top:8px;font-size:1
 .notice-nav .t{color:var(--navy);font-weight:600;flex:1}
 .notice-back{margin-top:28px;text-align:center}
 
+/* ============ 개인정보 처리방침 ============ */
+.pv{max-width:900px;margin:0 auto}
+.pv-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);margin-bottom:22px;font-size:15px}
+.pv-meta b{color:var(--navy);margin-right:8px}
+.pv-badge{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--navy);color:#fff;vertical-align:1px}
+.pv-badge.cur{background:var(--gold);color:#1b1402}
+.pv-sel{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.pv-sel select{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.pv-notice{padding:14px 18px;border-radius:10px;background:var(--gold-soft);border:1px solid var(--gold);color:#6b5217;font-size:14.5px;font-weight:600;margin-bottom:22px;line-height:1.6}
+.pv-notice a{color:var(--navy);text-decoration:underline;font-weight:800}
+.pv-intro p{color:#3a4357;margin-bottom:12px}
+.pv-toc{border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:26px 0 30px}
+.pv-toc h4{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.pv-toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.pv-toc a{font-size:14px;color:#3a4357;transition:.15s}
+.pv-toc a:hover{color:var(--gold)}
+.pv-art{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h) + 20px)}
+.pv-art h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.pv-art h3 .no{color:var(--gold);margin-right:2px}
+.pv-art .lead{color:#3a4357;margin-bottom:8px}
+.pv-list{list-style:none;margin:4px 0}
+.pv-item{display:flex;gap:8px;margin:5px 0;color:#3a4357;line-height:1.75}
+.pv-item .mk{flex-shrink:0;min-width:1.3em;color:var(--navy);font-weight:700}
+.pv-item .tx{flex:1;min-width:0}
+.pv-tbl-wrap{list-style:none;overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+.pv-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pv-table-wide{min-width:640px}
+.pv-table-wide th:nth-child(1){width:17%}.pv-table-wide th:nth-child(2){width:12%}.pv-table-wide th:nth-child(3){width:15%}
+.pv-table th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:700;text-align:center;border:1px solid var(--navy)}
+.pv-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;color:#3a4357}
+.pv-table td:not(:last-child){text-align:center;vertical-align:middle;font-weight:600;color:var(--navy)}
+.pv-table .pv-list{margin:0}
+.pv-table .pv-item{margin:2px 0;line-height:1.6}
+.pv-hist{margin-top:34px;padding-top:26px;border-top:2px solid var(--navy)}
+.pv-hist h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.pv-hist-t td,.pv-hist-t td:not(:last-child){text-align:center;vertical-align:middle;font-weight:500;color:#3a4357}
+.pv-hist-t td.l{text-align:left}
+.pv-hist-t a{color:var(--gold);font-weight:700;text-decoration:underline}
+.foot-privacy{color:#fff!important;font-weight:800;margin-right:10px}
+@media(max-width:600px){.pv-toc ol{grid-template-columns:1fr}.pv-meta{font-size:14px}}
+
 /* ============ 에너팩 제품 (그리드 + 라이트박스) ============ */
 .prod-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
 .prod-intro .pi-img{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.28s}
