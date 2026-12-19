@@ -90,7 +90,7 @@ PAGES["company/history.html"] = {
   title: "회사 연혁", desc: "주식회사 가치의 성장 발자취입니다.", descEn: "Our history.",
   body: sec(draft() + head("History", "회사 연혁", "", "주식회사 가치가 걸어온 길입니다. (실제 연혁으로 수정해주세요)") +
     `<div class="timeline">
-      <div class="tl-item reveal"><div class="yr">2026</div><ul><li>기업 홈페이지 구축 및 서비스 영역 확대</li><li>안심알리미·스쿨톡 서비스 운영</li></ul></div>
+      <div class="tl-item reveal"><div class="yr">2026</div><ul><li>기업 홈페이지 구축 및 서비스 영역 확대</li><li>키즈가드 서비스 운영</li></ul></div>
       <div class="tl-item reveal"><div class="yr">2025.12</div><ul><li>주식회사 가치 설립 (대전광역시 유성구)</li><li>정부지원사업·기업인증, 공공조달·입찰, 법인설립·인허가 등 행정업무 대행 서비스 개시</li></ul></div>
     </div>`),
 };
@@ -114,7 +114,7 @@ PAGES["company/news.html"] = {
   body: sec(draft() + head("News", "뉴스 / 보도자료", "", "주식회사 가치의 최신 소식을 전해드립니다.") +
     `<div class="list-board reveal">
       <div class="row"><span class="num">3</span><span class="ttl"><span class="badge">공지</span>2026년 정부지원사업 통합공고 안내</span><span class="date">2026.05.20</span></div>
-      <div class="row"><span class="num">2</span><span class="ttl"><span class="badge">소식</span>안심알리미 서비스 정식 오픈</span><span class="date">2026.04.10</span></div>
+      <div class="row"><span class="num">2</span><span class="ttl"><span class="badge">소식</span>키즈가드 서비스 정식 오픈</span><span class="date">2026.04.10</span></div>
       <div class="row"><span class="num">1</span><span class="ttl"><span class="badge">소식</span>주식회사 가치 홈페이지 오픈</span><span class="date">2026.03.02</span></div>
     </div>`),
 };
@@ -361,11 +361,11 @@ PAGES["admin/visa.html"] = {
 
 /* ===================== 3. 서비스 ===================== */
 PAGES["service/ansim.html"] = {
-  title: "안심알리미 소개", desc: "부모님이 안심하고 자녀를 학교에 보낼 수 있도록 등·하교 상황을 알려주는 알림 서비스입니다.",
+  title: "키즈가드 소개", desc: "부모님이 안심하고 자녀를 학교에 보낼 수 있도록 등·하교 상황을 알려주는 알림 서비스입니다.",
   descEn: "A notification service that lets parents send their children to school with peace of mind by reporting arrival and departure.",
   body: sec(
-      head("Ansim Almi", "안심알리미란?", "", "부모님이 안심하고 자녀를 학교에 보낼 수 있도록 등·하교 상황을 알려주는 알림 서비스입니다.") +
-      lead("안심알리미는 학생이 학교 출입구에 설치된 리더기에 카드를 태그하면, 자녀의 등·하교 정보가 부모님께 실시간으로 전달되는 안심 알림 서비스입니다. 학교와 학부모를 연결하여 자녀의 안전한 등·하교를 함께 지킵니다.",
+      head("KidsGuard", "키즈가드란?", "", "부모님이 안심하고 자녀를 학교에 보낼 수 있도록 등·하교 상황을 알려주는 알림 서비스입니다.") +
+      lead("키즈가드는 학생이 학교 출입구에 설치된 리더기에 카드를 태그하면, 자녀의 등·하교 정보가 부모님께 실시간으로 전달되는 안심 알림 서비스입니다. 학교와 학부모를 연결하여 자녀의 안전한 등·하교를 함께 지킵니다.",
         "When a student tags their card on a reader installed at the school entrance, the child's arrival and departure information is delivered to parents in real time.") +
       feats([
         { i: "<i data-lucide='school'></i>", h: "출입구 리더기 설치", p: "각 학교별 출입구에 카드 인식 리더기를 설치합니다." },
@@ -373,13 +373,13 @@ PAGES["service/ansim.html"] = {
         { i: "<i data-lucide='bell'></i>", h: "실시간 등·하교 알림", p: "자녀의 등·하교 정보를 보호자에게 실시간으로 알려드립니다." },
         { i: "<i data-lucide='send'></i>", h: "통신문 발송·수거", p: "각 학교별 가정통신문 발송 및 수거 업무를 지원합니다." },
         { i: "<i data-lucide='shield-check'></i>", h: "설치 후 안전성 검사", p: "설치 후 안전성 검사 및 테스트로 안정적 운영을 보장합니다." },
-        { i: "<i data-lucide='smartphone'></i>", h: "스쿨톡 앱 연동", p: "앱·문자 서비스 ‘스쿨톡’과 연동되어 정보를 전송합니다." },
+        { i: "<i data-lucide='smartphone'></i>", h: "키즈가드 앱 연동", p: "키즈가드 앱·문자로 등·하교 정보를 전송합니다." },
       ])
     ) +
     sec(
-      head("Process", "안심알리미 도입 절차", "", "서비스 업체 선정부터 시행까지 체계적으로 진행됩니다.") +
+      head("Process", "키즈가드 도입 절차", "", "서비스 업체 선정부터 시행까지 체계적으로 진행됩니다.") +
       `<div class="ansim-flow reveal">
-        <div class="af-node">안심알리미<span>서비스 업체 선정</span></div>
+        <div class="af-node">키즈가드<span>서비스 업체 선정</span></div>
         <div class="af-arrow">›</div>
         <div class="af-mid">
           <div>각 학교별 통신문 발송 및 수거</div>
@@ -388,26 +388,26 @@ PAGES["service/ansim.html"] = {
           <div>각 학교별 출입구 리더기 설치</div>
         </div>
         <div class="af-arrow">›</div>
-        <div class="af-node">안심알리미<span>서비스 시행</span></div>
+        <div class="af-node">키즈가드<span>서비스 시행</span></div>
       </div>`,
       "sec-soft"
     ) +
-    sec(`<div class="sec-head center reveal" style="margin-bottom:24px"><h2>자녀의 안전한 등·하교, 안심알리미와 함께하세요</h2><p>도입을 원하시는 학교·기관은 언제든 문의해 주세요.</p></div>
-      <div style="text-align:center"><a class="btn btn-gold" href="/service/schooltalk.html">스쿨톡 알아보기 →</a> <a class="btn btn-navy" data-tel href="#">대표번호 1533-2512</a></div>`),
+    sec(`<div class="sec-head center reveal" style="margin-bottom:24px"><h2>자녀의 안전한 등·하교, 키즈가드와 함께하세요</h2><p>도입을 원하시는 학교·기관은 언제든 문의해 주세요.</p></div>
+      <div style="text-align:center"><a class="btn btn-gold" href="/service/schooltalk.html">키즈가드 앱 알아보기 →</a> <a class="btn btn-navy" data-tel href="#">대표번호 1533-2512</a></div>`),
 };
 
 PAGES["service/schooltalk.html"] = {
-  title: "스쿨톡", desc: "자녀들의 등·하교 정보를 실시간으로 부모님께 알려드리는 앱 서비스입니다.",
+  title: "키즈가드 앱", desc: "자녀들의 등·하교 정보를 실시간으로 부모님께 알려드리는 앱 서비스입니다.",
   descEn: "An app service that delivers children's arrival and departure information to parents in real time.",
   body: sec(
-      head("SchoolTalk", "스쿨톡", "", "자녀들의 등·하교 정보를 실시간으로 부모님들께 알려드리는 앱 서비스입니다.") +
-      lead("스쿨톡은 앱 및 문자를 통해 학생의 등·하교 정보를 실시간으로 전송하는 서비스입니다. 자녀가 학교에 도착하고 하교하는 순간을 부모님께 즉시 알려드려, 멀리 있어도 안심할 수 있습니다.",
-        "SchoolTalk delivers students' arrival and departure information to parents in real time via app and text message.") +
+      head("KidsGuard App", "키즈가드 앱", "", "자녀들의 등·하교 정보를 실시간으로 부모님들께 알려드리는 앱 서비스입니다.") +
+      lead("키즈가드 앱은 앱 알림과 문자를 통해 학생의 등·하교 정보를 실시간으로 전송하는 서비스입니다. 자녀가 학교에 도착하고 하교하는 순간을 부모님께 즉시 알려드려, 멀리 있어도 안심할 수 있습니다.",
+        "The KidsGuard app delivers students' arrival and departure information to parents in real time via app and text message.") +
       feats([
         { i: "<i data-lucide='timer'></i>", h: "실시간 등·하교 알림", p: "학생의 등교·하교 시점을 실시간으로 알려드립니다." },
-        { i: "<i data-lucide='smartphone'></i>", h: "앱 + 문자 전송", p: "스쿨톡 앱과 문자(SMS)를 통해 정보를 동시에 전송합니다." },
+        { i: "<i data-lucide='smartphone'></i>", h: "앱 + 문자 전송", p: "키즈가드 앱과 문자(SMS)를 통해 정보를 동시에 전송합니다." },
         { i: "<i data-lucide='users-round'></i>", h: "보호자 안심", p: "멀리 있어도 자녀의 등·하교를 바로 확인할 수 있습니다." },
-        { i: "<i data-lucide='link'></i>", h: "안심알리미 연동", p: "출입구 리더기·카드 기반 안심알리미와 연동됩니다." },
+        { i: "<i data-lucide='link'></i>", h: "출입구 리더기 연동", p: "학교 출입구의 리더기·학생 카드와 연동되어 작동합니다." },
       ])
     ) +
     sec(
@@ -419,7 +419,7 @@ PAGES["service/schooltalk.html"] = {
         { h: "보호자 수신", p: "부모님이 즉시 알림을 확인합니다." },
       ])
     ) +
-    sec(`<div style="text-align:center"><a class="btn btn-gold" href="/service/ansim.html">안심알리미 소개 →</a> <a class="btn btn-navy" data-tel href="#">도입 문의 1533-2512</a></div>`, "sec-soft"),
+    sec(`<div style="text-align:center"><a class="btn btn-gold" href="/service/ansim.html">키즈가드 소개 →</a> <a class="btn btn-navy" data-tel href="#">도입 문의 1533-2512</a></div>`, "sec-soft"),
 };
 
 const termsBody = (titleko) => sec(draft() +
@@ -491,7 +491,7 @@ PAGES["support/contact.html"] = {
           <option data-en="Please select">선택해주세요</option>
           <option>정부지원사업</option><option>ISMS-P · 위치정보사업</option><option>공공조달 · 입찰</option>
           <option>기업인증</option><option>KC인증</option><option>법인설립 및 인허가</option>
-          <option>비자 · 출입국</option><option>안심알리미 서비스</option><option>에너팩 제품</option>
+          <option>비자 · 출입국</option><option>키즈가드 서비스</option><option>에너팩 제품</option>
         </select>
       </div>
       <div class="field"><label data-en="Message">문의 내용</label><textarea name="message" placeholder="문의하실 내용을 입력해주세요." data-ph-en="Tell us how we can help."></textarea></div>

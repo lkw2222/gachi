@@ -336,7 +336,7 @@ form.card .btn-gold{width:100%;justify-content:center;margin-top:8px;font-size:1
   .list-board .row .num{display:none}
 }
 
-/* ============ 안심알리미 도입 절차 플로우 ============ */
+/* ============ 키즈가드 도입 절차 플로우 ============ */
 .ansim-flow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .af-node{flex-shrink:0;width:160px;height:160px;border-radius:50%;background:linear-gradient(150deg,var(--navy),var(--navy-600));
   color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;

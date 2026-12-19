@@ -53,8 +53,8 @@ window.SITEMAP = [
     { label:"비자 · 출입국",           en:"Visa",            path:"/admin/visa.html" },
   ]},
   { id:"service", label:"서비스", en:"Services", path:"/service/ansim.html", children:[
-    { label:"안심알리미 소개",          en:"Ansim Almi",      path:"/service/ansim.html" },
-    { label:"스쿨톡",                  en:"SchoolTalk",      path:"/service/schooltalk.html" },
+    { label:"키즈가드 소개",            en:"KidsGuard",       path:"/service/ansim.html" },
+    { label:"키즈가드 앱",              en:"KidsGuard App",   path:"/service/schooltalk.html" },
     { label:"서비스 이용약관",          en:"Terms of Service", path:"/service/terms-service.html" },
     { label:"위치기반서비스 이용약관",  en:"LBS Terms",       path:"/service/terms-location.html" },
     { label:"개인정보처리방침",         en:"Privacy Policy",  path:"/service/privacy.html" },
