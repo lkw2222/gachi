@@ -163,7 +163,6 @@ section{position:relative}
 .hero h1 .grad{background:linear-gradient(120deg,var(--gold-light),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.78);max-width:600px;margin-bottom:36px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-slogan{height:54px;width:auto;margin-bottom:26px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
 .hero-tags{display:flex;gap:26px;flex-wrap:wrap;margin-top:50px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
 .hero-tags div{display:flex;flex-direction:column}
 .hero-tags b{font-size:clamp(20px,3vw,28px);font-weight:800;color:#fff}
