@@ -55,9 +55,14 @@ window.SITEMAP = [
   { id:"service", label:"서비스", en:"Services", path:"/service/ansim.html", children:[
     { label:"키즈가드 소개",            en:"KidsGuard",       path:"/service/ansim.html" },
     { label:"키즈가드 앱",              en:"KidsGuard App",   path:"/service/schooltalk.html" },
-    { label:"서비스 이용약관",          en:"Terms of Service", path:"/service/terms-service.html" },
-    { label:"위치기반서비스 이용약관",  en:"LBS Terms",       path:"/service/terms-location.html" },
-    { label:"개인정보처리방침",         en:"Privacy Policy",  path:"/service/privacy.html" },
+    /* tabs: 메뉴에는 한 줄로 묶여 보이고, 각 페이지 상단에 공통 탭으로 표시됩니다 (푸터 하단 링크에도 사용) */
+    { label:"약관 및 정책",            en:"Terms & Policies", path:"/service/privacy.html", tabs:[
+      { label:"개인정보 처리방침",          en:"Privacy Policy",          path:"/service/privacy.html" },
+      { label:"개인위치정보사업 이용약관",  en:"Location Business Terms", path:"/service/terms-location-business.html" },
+      { label:"위치기반서비스 이용약관",    en:"Location Service Terms",  path:"/service/terms-location.html" },
+    ]},
+    /* 서비스 이용약관(/service/terms-service.html)은 아직 예시 문구라 메뉴에서 숨김.
+       원문이 준비되면 위 tabs 에 한 줄 추가하면 됩니다. */
   ]},
   { id:"product", label:"제품", en:"Products", path:"/product/enerpac.html", children:[
     { label:"에너팩 제품소개",          en:"Enerpac",         path:"/product/enerpac.html" },

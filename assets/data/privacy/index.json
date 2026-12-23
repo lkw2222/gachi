@@ -1,5 +1,5 @@
 {
-  "_comment": "개인정보 처리방침 버전 목록. 직접 수정하지 말고 build/privacy-version.js 로 관리하세요. 시행일(effective)이 오늘 이전인 가장 최신 버전이 '현재 버전'으로 표시됩니다.",
+  "_comment": "개인정보 처리방침 버전 목록. 직접 수정하지 말고 build/policy-version.js 로 관리하세요. 시행일(effective)이 오늘 이전인 가장 최신 버전이 '현재 버전'으로 표시됩니다.",
   "versions": [
     {
       "version": "1.0",

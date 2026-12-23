@@ -1,0 +1,13 @@
+{
+  "_comment": "위치기반서비스 이용약관 버전 목록. 직접 수정하지 말고 build/policy-version.js 로 관리하세요. 시행일(effective)이 오늘 이전인 가장 최신 버전이 '현재 버전'으로 표시됩니다.",
+  "versions": [
+    {
+      "version": "1.0",
+      "effective": "2026-12-21",
+      "type": "제정",
+      "summary": "이용약관 제정",
+      "file": "v1.0.json",
+      "sha256": "23fa8be946b6566674bec02b837d806f4e7e661344e2f7fe7f7be444d90ad914"
+    }
+  ]
+}

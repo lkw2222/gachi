@@ -14,6 +14,8 @@
   function el(html){ var t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstChild; }
   function L(ko,en){ return lang==="en" && en ? en : ko; }
   function active(p){ return norm(p)===path; }
+  function activeTab(c){ return (c.tabs||[]).filter(function(t){ return active(t.path); })[0]; }
+  function inChild(c){ return active(c.path) || !!activeTab(c); }   // 탭 묶음(약관 및 정책)의 하위 페이지 포함
 
   /* ---------- HEADER ---------- */
   function buildHeader(){
@@ -21,7 +23,7 @@
       var subs = g.children.map(function(c){
         return '<li><a href="'+c.path+'">'+L(c.label,c.en)+'</a></li>';
       }).join("");
-      var on = g.children.some(function(c){return active(c.path);}) ? " on":"";
+      var on = g.children.some(inChild) ? " on":"";
       return '<li class="'+on.trim()+'"><a href="'+g.path+'">'+L(g.label,g.en)+'</a>'+
              '<ul class="submenu">'+subs+'</ul></li>';
     }).join("");
@@ -83,15 +85,21 @@
   function buildSubhero(){
     if(isHome) return;
     var group=null, child=null;
-    MAP.forEach(function(g){ g.children.forEach(function(c){ if(active(c.path)){ group=g; child=c; } }); });
-    var title = (lang==="en" && child && child.en) ? child.en : (document.body.dataset.title || (child?child.label:""));
+    MAP.forEach(function(g){ g.children.forEach(function(c){ if(inChild(c)){ group=g; child=c; } }); });
+    var tab = child && activeTab(child), page = tab || child;
+    var title = (lang==="en" && page && page.en) ? page.en : (document.body.dataset.title || (page?page.label:""));
     var desc  = lang==="en" ? (document.body.dataset.descEn||document.body.dataset.desc||"") : (document.body.dataset.desc||"");
     var crumb = '<a href="/index.html">'+L(UI.ko.home,UI.en.home)+'</a>';
     if(group) crumb += '<span class="sep">›</span><a href="'+group.path+'">'+L(group.label,group.en)+'</a>';
-    if(child) crumb += '<span class="sep">›</span><span class="cur">'+L(child.label,child.en)+'</span>';
+    if(tab)   crumb += '<span class="sep">›</span><a href="'+child.path+'">'+L(child.label,child.en)+'</a>';
+    if(page)  crumb += '<span class="sep">›</span><span class="cur">'+L(page.label,page.en)+'</span>';
     var sh = el('<section class="subhero"><div class="wrap"><div class="crumb">'+crumb+'</div>'+
       '<h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':"")+'</div></section>');
     document.getElementById("siteHeader").after(sh);
+    if(tab) sh.after(el('<nav class="page-tabs" aria-label="'+L(child.label,child.en)+'"><div class="wrap">'+
+      child.tabs.map(function(t){
+        return '<a href="'+t.path+'"'+(t===tab?' class="on" aria-current="page"':'')+'>'+L(t.label,t.en)+'</a>';
+      }).join("")+'</div></nav>'));
   }
 
   /* ---------- FOOTER ---------- */
@@ -100,6 +108,11 @@
       var links = g.children.map(function(c){ return '<a href="'+c.path+'">'+L(c.label,c.en)+'</a>'; }).join("");
       return '<div><h4>'+L(g.label,g.en)+'</h4>'+links+'</div>';
     }).join("");
+    /* 하단 약관 링크: 개인정보 처리방침은 굵게 구분 표시 */
+    var policies = "";
+    MAP.forEach(function(g){ g.children.forEach(function(c){ (c.tabs||[]).forEach(function(t){
+      policies += '<a href="'+t.path+'"'+(t.path==="/service/privacy.html"?' class="foot-privacy"':'')+'>'+L(t.label,t.en)+'</a>';
+    }); }); });
     var f = el('<footer id="siteFooter"><div class="wrap foot">'+
       '<div class="fbrand"><img src="'+S.logoEmblem+'" alt="'+S.name+'">'+
         '<p style="color:#fff;font-weight:700;font-size:16px">'+S.name+' <span style="color:var(--gold);font-weight:400;font-size:13px">'+S.nameEn+'</span></p>'+
@@ -110,7 +123,7 @@
       '</div>'+
       '<div class="foot-cols">'+cols+'</div>'+
     '</div>'+
-    '<div class="wrap copy"><span><a class="foot-privacy" href="/service/privacy.html">'+L("개인정보처리방침","Privacy Policy")+'</a>© '+(new Date().getFullYear())+' '+S.name+' ('+S.nameEn+'). '+L(UI.ko.allRights,UI.en.allRights)+'</span>'+
+    '<div class="wrap copy"><div class="foot-policies">'+policies+'</div><span>© '+(new Date().getFullYear())+' '+S.name+' ('+S.nameEn+'). '+L(UI.ko.allRights,UI.en.allRights)+'</span>'+
       '<span>사업자등록번호 '+S.bizno+'</span></div></footer>');
     document.body.appendChild(f);
 
@@ -191,7 +204,7 @@
     var h=document.getElementById("siteHeader"); if(h) h.remove();
     var f=document.getElementById("siteFooter"); if(f) f.remove();
     var sh=document.querySelector(".subhero"); if(sh) sh.remove();
-    document.querySelectorAll(".m-drawer,.m-backdrop,.float-cta").forEach(function(n){n.remove();});
+    document.querySelectorAll(".page-tabs,.m-drawer,.m-backdrop,.float-cta").forEach(function(n){n.remove();});
     buildHeader(); buildSubhero(); buildFooter(); injectConfig();
   }
   window.setLang=function(l){ lang=l; localStorage.setItem("gachi_lang",l); applyLang(); rerenderChrome(); };

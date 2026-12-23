@@ -95,8 +95,8 @@ section{position:relative}
 
 /* mobile drawer */
 .m-drawer{position:fixed;inset:0 0 0 auto;width:84%;max-width:360px;background:var(--navy-900);z-index:140;
-  transform:translateX(100%);transition:.35s;box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto;padding:90px 0 40px}
-.m-drawer.open{transform:none}
+  transform:translateX(100%);transition:.35s;overflow-y:auto;padding:90px 0 40px}
+.m-drawer.open{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.5)} /* 닫힌 상태에서 그림자가 화면에 비치지 않도록 열렸을 때만 */
 .m-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:130;opacity:0;visibility:hidden;transition:.3s}
 .m-backdrop.open{opacity:1;visibility:visible}
 .m-close{position:absolute;top:24px;right:24px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
@@ -393,7 +393,7 @@ form.card .btn-gold{width:100%;justify-content:center;margin-top:8px;font-size:1
 .pv-item .mk{flex-shrink:0;min-width:1.3em;color:var(--navy);font-weight:700}
 .pv-item .tx{flex:1;min-width:0}
 .pv-tbl-wrap{list-style:none;overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
-.pv-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pv-table{width:100%;border-collapse:collapse;font-size:13.5px;word-break:keep-all;overflow-wrap:break-word}
 .pv-table-wide{min-width:640px}
 .pv-table-wide th:nth-child(1){width:17%}.pv-table-wide th:nth-child(2){width:12%}.pv-table-wide th:nth-child(3){width:15%}
 .pv-table th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:700;text-align:center;border:1px solid var(--navy)}
@@ -406,8 +406,28 @@ form.card .btn-gold{width:100%;justify-content:center;margin-top:8px;font-size:1
 .pv-hist-t td,.pv-hist-t td:not(:last-child){text-align:center;vertical-align:middle;font-weight:500;color:#3a4357}
 .pv-hist-t td.l{text-align:left}
 .pv-hist-t a{color:var(--gold);font-weight:700;text-decoration:underline}
-.foot-privacy{color:#fff!important;font-weight:800;margin-right:10px}
-@media(max-width:600px){.pv-toc ol{grid-template-columns:1fr}.pv-meta{font-size:14px}}
+.pv-toc .ch{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--navy);margin-top:8px}
+.pv-toc .ch:first-child{margin-top:0}
+.pv-ch{font-size:21px;font-weight:800;color:var(--navy);padding:34px 0 16px;border-top:2px solid var(--navy);margin-top:14px}
+.pv-ch + .pv-art{border-top:0;padding-top:0}
+
+/* 공통 탭 (약관 및 정책) — 각 탭은 개별 페이지 링크 */
+.page-tabs{background:#fff;border-bottom:1px solid var(--line)}
+.page-tabs .wrap{display:flex;justify-content:center;gap:6px}
+.page-tabs a{padding:20px 22px 17px;font-size:15.5px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;text-align:center;word-break:keep-all;transition:.2s}
+.page-tabs a:hover{color:var(--navy)}
+.page-tabs a.on{color:var(--navy);border-bottom-color:var(--gold)}
+.page-tabs a:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+
+/* 푸터 하단 약관 링크 */
+.foot-policies{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-policies a:hover{color:var(--gold)}
+.foot-policies .foot-privacy{color:#fff;font-weight:800}
+@media(max-width:600px){
+  .pv-toc ol{grid-template-columns:1fr}.pv-meta{font-size:14px}
+  .page-tabs .wrap{padding:0 10px;gap:0}
+  .page-tabs a{flex:1;padding:14px 6px 11px;font-size:13.5px;line-height:1.4;display:flex;align-items:center;justify-content:center}
+}
 
 /* ============ 에너팩 제품 (그리드 + 라이트박스) ============ */
 .prod-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}

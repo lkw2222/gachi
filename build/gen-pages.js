@@ -432,13 +432,16 @@ const termsBody = (titleko) => sec(draft() +
   </div>`);
 
 PAGES["service/terms-service.html"] = { title: "서비스 이용약관", desc: "서비스 이용약관입니다.", descEn: "Terms of Service.", body: termsBody("서비스") };
-PAGES["service/terms-location.html"] = { title: "위치기반서비스 이용약관", desc: "위치기반서비스 이용약관입니다.", descEn: "Location-Based Service Terms.", body: termsBody("위치기반") };
-PAGES["service/privacy.html"] = {
-  title: "개인정보처리방침", desc: "주식회사 가치의 개인정보 처리방침입니다.", descEn: "Privacy Policy.",
-  /* 본문은 assets/data/privacy/ 의 버전별 JSON에서 렌더링 (build/privacy-version.js 로 관리) */
-  body: sec(`<div id="privacyApp" class="pv"><p style="color:var(--muted)">불러오는 중...</p></div>`) +
-    `<script src="/assets/js/privacy.js" defer></script>`,
-};
+/* 약관·처리방침 본문은 assets/data/<문서>/ 의 버전별 JSON에서 렌더링 (build/policy-version.js 로 관리)
+   상단 공통 탭은 assets/js/content.js 의 SITEMAP > 약관 및 정책 > tabs 에서 관리 */
+const policyPage = (doc, title, descEn) => ({
+  title, desc: `주식회사 가치의 ${title}입니다.`, descEn,
+  body: sec(`<div class="pv" data-policy="${doc}"><p style="color:var(--muted)">불러오는 중...</p></div>`) +
+    `<script src="/assets/js/policy.js" defer></script>`,
+});
+PAGES["service/privacy.html"] = policyPage("privacy", "개인정보 처리방침", "Privacy Policy.");
+PAGES["service/terms-location-business.html"] = policyPage("location-business", "개인위치정보사업 이용약관", "Location Information Business Terms.");
+PAGES["service/terms-location.html"] = policyPage("location-service", "위치기반서비스 이용약관", "Location-Based Service Terms.");
 
 /* ===================== 4. 제품 ===================== */
 PAGES["product/enerpac.html"] = {

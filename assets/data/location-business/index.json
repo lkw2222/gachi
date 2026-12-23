@@ -1,0 +1,13 @@
+{
+  "_comment": "개인위치정보사업 이용약관 버전 목록. 직접 수정하지 말고 build/policy-version.js 로 관리하세요. 시행일(effective)이 오늘 이전인 가장 최신 버전이 '현재 버전'으로 표시됩니다.",
+  "versions": [
+    {
+      "version": "1.0",
+      "effective": "2026-12-21",
+      "type": "제정",
+      "summary": "이용약관 제정",
+      "file": "v1.0.json",
+      "sha256": "cbf163981c3846d5ebe0650dc75a00d082c0551552f1c482670c099492b09f4a"
+    }
+  ]
+}
